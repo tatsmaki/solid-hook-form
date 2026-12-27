@@ -53,21 +53,21 @@ export const ExampleForm = () => {
 
   const [isLoading, setIsLoading] = createSignal(false)
 
-  const onSubmit = (values: ExampleFormValues) => {
+  const onSubmit = async (values: ExampleFormValues) => {
     setIsLoading(true)
 
-    fetch('/api/validation')
-      .then(response => {
-        if (response.status !== 200) {
-          setError('email', {
-            type: 'custom',
-            message: 'This email is already in use'
-          })
-        }
-      })
-      .finally(() => {
-        setIsLoading(false)
-      })
+    try {
+      const response = await fetch('/api/validation')
+
+      if (response.status !== 200) {
+        await setError('email', {
+          type: 'custom',
+          message: 'This email is already in use'
+        })
+      }
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (

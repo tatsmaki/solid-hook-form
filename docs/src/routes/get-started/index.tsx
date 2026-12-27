@@ -5,6 +5,7 @@ import { Container } from "~/components/container/container";
 import { Footer } from "~/components/footer/footer";
 import { createHashObserver } from "~/components/navigation/hash_observer";
 import { Navigation } from "~/components/navigation/navigation";
+import { paths } from "~/router";
 
 const GetStarted = () => {
   const { isHash, onNavigation } = createHashObserver("/get-started");
@@ -16,42 +17,42 @@ const GetStarted = () => {
       <Container.Grid>
         <Navigation>
           <Link
-            href="/get-started#install"
+            href={paths["get-started"]({}, "install")}
             color={isHash("#install", "#example") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
             Install
           </Link>
           <Link
-            href="/get-started#register"
+            href={paths["get-started"]({}, "register")}
             color={isHash("#register") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
             Register fields
           </Link>
           <Link
-            href="/get-started#validation"
+            href={paths["get-started"]({}, "validation")}
             color={isHash("#validation") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
             Apply validation
           </Link>
           <Link
-            href="/get-started#controller"
+            href={paths["get-started"]({}, "controller")}
             color={isHash("#controller") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
             Controlled Inputs
           </Link>
           <Link
-            href="/get-started#errors"
+            href={paths["get-started"]({}, "errors")}
             color={isHash("#errors") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
             Handle errors
           </Link>
           <Link
-            href="/get-started#typescript"
+            href={paths["get-started"]({}, "typescript")}
             color={isHash("#typescript") ? "accent" : "secondary"}
             onClick={onNavigation}
           >
@@ -170,7 +171,7 @@ export const ExampleForm = () => {
 
             <p>
               You can read more detail on each rule in the{" "}
-              <Link href="/docs/create-form/register" color="accent">
+              <Link href={paths.docs["create-form"].register} color="accent">
                 register section
               </Link>
               .
@@ -310,9 +311,9 @@ export const ExampleForm = () => {
               </Link>
             </h2>
             <p>
-              Solid Hook Form provides an errors accessor to show you the errors in the form.
-              errors' type will return given validation constraints. The following example showcases
-              a required validation rule.
+              Solid Hook Form provides an errors store to show you the errors in the form. errors'
+              type will return given validation constraints. The following example showcases a
+              required validation rule.
             </p>
 
             <Code language="js">{`import { createForm } from "solid-hook-form"

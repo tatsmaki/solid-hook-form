@@ -5,14 +5,15 @@ import { Code } from "~/components/code/code";
 import { Container } from "~/components/container/container";
 import { DocsNavigation } from "~/components/navigation/docs_navigation";
 import { Table } from "~/components/table/table";
+import { paths } from "~/router";
 
 const UseController = () => {
   const rulesDescription = createMemo(() => {
     return (
       <>
         Validation rules in the same format for{" "}
-        <Link href="/docs/create-form/register#rules">register options</Link>, which includes:
-        required, min, max, minLength, maxLength, pattern, validate
+        <Link href={paths.docs["create-form"].register({}, "rules")}>register options</Link>, which
+        includes: required, min, max, minLength, maxLength, pattern, validate
       </>
     );
   });
@@ -28,9 +29,10 @@ const UseController = () => {
           <h1>UseController</h1>
 
           <p>
-            This custom hook powers the <Link href="/docs/use-controller/controller">Controller</Link>.
-            It accepts the same props and returns the same methods as Controller. It's useful for
-            creating reusable controlled inputs.
+            This custom hook powers the{" "}
+            <Link href={paths.docs["use-controller"].controller}>Controller</Link>. It accepts the
+            same props and returns the same methods as Controller. It's useful for creating reusable
+            controlled inputs.
           </p>
 
           <p style={{ "margin-bottom": 0 }}>Props</p>
@@ -44,10 +46,10 @@ const UseController = () => {
               [
                 "control",
                 "Object",
-                "control object is from invoking createForm. Optional when using FormProvider.",
+                "control object is from invoking createForm. Optional when using FormProvider."
               ],
               ["name", "string", "Unique name of your input."],
-              ["rules", "Object", rulesDescription()],
+              ["rules", "Object", rulesDescription()]
             ]}
           </Table>
 
@@ -64,29 +66,29 @@ const UseController = () => {
               [
                 "field.value",
                 "Accessor",
-                "Signal to retrieve the current value of the controlled component.",
+                "Signal to retrieve the current value of the controlled component."
               ],
               ["field.name", "string", "Input's name being registered."],
               [
                 "field.onInput",
                 "Function",
-                "A function which sends the input's value to the library.",
+                "A function which sends the input's value to the library."
               ],
               [
                 "field.onChange",
                 "Function",
-                "A function which sends the input's value to the library.",
+                "A function which sends the input's value to the library."
               ],
               [
                 "field.ref",
                 "Function",
-                "A ref used to connect hook form to the input. Assign ref to component's input ref to allow hook form to focus the error input.",
+                "A ref used to connect hook form to the input. Assign ref to component's input ref to allow hook form to focus the error input."
               ],
               [
                 "fieldState.error",
                 "Accessor",
-                "Signal to retrieve the error for this specific input.",
-              ],
+                "Signal to retrieve the error for this specific input."
+              ]
             ]}
           </Table>
 

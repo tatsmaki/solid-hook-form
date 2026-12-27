@@ -31,6 +31,10 @@
   color: var(--colors-secondary-500);
 }
 
+.navigation a[aria-current="page"]:not([href*="#"]) {
+  color: var(--colors-accent-500);
+}
+
 @media (max-width: 768px) {
   .navigation {
     display: none;

@@ -1,10 +1,18 @@
 # Changelog
 
+## 3.0.1 (2026-01-27)
+
+### Patch Changes
+
+- removed form context error throw
+
 ## 3.0.0 (2026-01-27)
 
 ### Major Changes
 
 - update solid-js to v2
+- formState dirtyFields and touchedFields are now using store proxy objects instead of signal accessors
+- setValue, setError, clearErrors, reset, and trigger API now returns Promise to track async signal write
 
 ## 2.5.3 (2026-01-24)
 

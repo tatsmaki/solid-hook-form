@@ -5,6 +5,7 @@ import { Code } from "~/components/code/code";
 import { Container } from "~/components/container/container";
 import { DocsNavigation } from "~/components/navigation/docs_navigation";
 import { Table } from "~/components/table/table";
+import { paths } from "~/router";
 
 const Controller = () => {
   const renderDescription = createMemo(() => {
@@ -24,8 +25,8 @@ const Controller = () => {
     return (
       <>
         Validation rules in the same format for{" "}
-        <Link href="/docs/create-form/register#rules">register options</Link>, which includes:
-        required, min, max, minLength, maxLength, pattern, validate
+        <Link href={paths.docs["create-form"].register({}, "rules")}>register options</Link>, which
+        includes: required, min, max, minLength, maxLength, pattern, validate
       </>
     );
   });
@@ -60,11 +61,11 @@ const Controller = () => {
               [
                 "control",
                 "Object",
-                "control object is from invoking createForm. Optional when using FormProvider.",
+                "control object is from invoking createForm. Optional when using FormProvider."
               ],
               ["name", "string", "Unique name of your input."],
               ["render", "Function", renderDescription()],
-              ["rules", "Rules", rulesDescription()],
+              ["rules", "Rules", rulesDescription()]
             ]}
           </Table>
 

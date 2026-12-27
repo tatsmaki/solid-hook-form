@@ -21,7 +21,7 @@ const Reset = () => {
 
           <pre
             style={{ color: "var(--colors-accent-500)", "white-space": "break-spaces" }}
-          >{`<T>(values?: T, options?: Record<string, boolean>) => void`}</pre>
+          >{`<T>(values?: T, options?: Record<string, boolean>) => Promise<void>`}</pre>
 
           <p style={{ "margin-bottom": 0 }}>Props</p>
           <hr />

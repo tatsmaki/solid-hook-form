@@ -1,4 +1,19 @@
-import { createSignal, onCleanup, onMount } from "solid-js";
+import { createSignal, onSettled } from "solid-js";
+
+const isSectionActive = (section: Element) => {
+  const rect = section.getBoundingClientRect();
+  const viewportHeight = window.innerHeight;
+  const visibleHeight = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+
+  if (visibleHeight <= 0) {
+    return false;
+  }
+
+  const isMostlyVisible = visibleHeight / rect.height >= 0.6;
+  const fillsViewport = rect.top <= 1 && rect.bottom >= viewportHeight - 1;
+
+  return isMostlyVisible || fillsViewport;
+};
 
 export const createHashObserver = (baseUrl: string) => {
   let isUserNavigation = false;
@@ -23,43 +38,38 @@ export const createHashObserver = (baseUrl: string) => {
     }, 1000);
   };
 
-  onMount(() => {
+  onSettled(() => {
     const sections = document.querySelectorAll("section[id]");
-    const options: IntersectionObserverInit = {
-      threshold: 0.6
-    };
 
-    const observer = new IntersectionObserver((entries) => {
+    const updateHash = () => {
       if (isUserNavigation) {
         return;
       }
 
-      const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+      const activeSection = [...sections].find(isSectionActive);
+      const sectionId = activeSection?.getAttribute("id");
 
-      if (visibleEntries.length > 0) {
-        const visibleEntry = visibleEntries[0];
-        // const visibleRatio = visibleEntry.intersectionRatio;
-        const sectionId = visibleEntry.target.getAttribute("id");
-
-        if (!sectionId) {
-          return;
-        }
-
-        const newHash = `#${sectionId}`;
-
-        setHash(newHash);
-        history.replaceState(null, "", baseUrl + newHash);
+      if (!sectionId) {
+        return;
       }
-    }, options);
 
-    sections.forEach((section) => {
-      observer.observe(section);
-    });
+      const newHash = `#${sectionId}`;
 
-    onCleanup(() => {
-      observer.disconnect();
+      if (hash() === newHash) {
+        return;
+      }
+
+      setHash(newHash);
+      history.replaceState(null, "", baseUrl + newHash);
+    };
+
+    updateHash();
+    window.addEventListener("scroll", updateHash, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", updateHash);
       clearTimeout(timerId);
-    });
+    };
   });
 
   return {

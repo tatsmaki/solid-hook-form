@@ -1,22 +1,20 @@
-import { Link, MetaProvider, Title, Meta } from "@solidjs/meta";
-import { Router } from "@solidjs/router";
-import { clientOnly } from "@solidjs/start";
-import { FileRoutes } from "@solidjs/start/router";
-import { Suspense } from "solid-js";
+import { Meta, Title } from "@solidjs/meta";
+import { clientOnly } from "@solidjs/web";
+import { Loading } from "solid-js";
 import { Header } from "./components/header/header";
 import { Layout } from "./components/layout/layout";
+import { Router } from "./router";
 import "./app.css";
-import style from "solid-uix/dist/main.css?url";
 
-const ScrollToAnchor = clientOnly(async () => ({
-  default: (await import("./components/scroll/scroll")).ScrollToAnchor
-}));
+const ScrollToAnchor = clientOnly(() => import("./components/scroll/scroll"), {
+  export: "ScrollToAnchor"
+});
 
 const App = () => {
   return (
-    <Router
-      root={(props) => (
-        <MetaProvider>
+    <Router>
+      {(props) => (
+        <>
           <Title>Solid Hook Form</Title>
           <Meta
             name="description"
@@ -29,24 +27,13 @@ const App = () => {
             name="og:description"
             content="Performant, flexible and extensible forms with easy-to-use validation."
           />
-          <Link rel="stylesheet" href={style} />
-
-          <Link rel="preconnect" href="https://fonts.googleapis.com" />
-          <Link rel="preconnect" href="https://fonts.gstatic.com" />
-          <Link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap"
-            rel="stylesheet"
-          />
-
           <Layout>
             <Header />
-            <Suspense>{props.children}</Suspense>
+            <Loading>{props.children}</Loading>
           </Layout>
-        </MetaProvider>
+          <ScrollToAnchor />
+        </>
       )}
-    >
-      <FileRoutes />
-      <ScrollToAnchor />
     </Router>
   );
 };

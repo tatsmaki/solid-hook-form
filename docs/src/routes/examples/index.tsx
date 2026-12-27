@@ -6,6 +6,7 @@ import { Title } from "@solidjs/meta";
 import { Container } from "~/components/container/container";
 import { Footer } from "~/components/footer/footer";
 import { Grid } from "~/components/grid/grid";
+import { paths } from "~/router";
 
 const Examples = () => {
   return (
@@ -16,7 +17,7 @@ const Examples = () => {
         <h1>Examples</h1>
 
         <Grid>
-          <Grid.Item href="/examples/validation">
+          <Grid.Item href={paths.examples.validation}>
             <h2>
               <span innerHTML={check} />
               Validation
@@ -24,20 +25,20 @@ const Examples = () => {
             <p>Apply validation rules to inputs and provide accessible error messages.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/zod">
+          <Grid.Item href={paths.examples.zod}>
             <h2>
-              <img src="/zod.webp" width={32} aria-hidden />
+              <img src="/zod.webp" width={32} alt="Zod" />
               Zod
             </h2>
             <p>Integrate Zod schema validation into your form.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/yup">
+          <Grid.Item href={paths.examples.yup}>
             <h2>Yup</h2>
             <p>Integrate Yup schema validation into your form.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/async-validation">
+          <Grid.Item href={paths.examples["async-validation"]}>
             <h2>
               {/* <span innerHTML={server} /> */}
               Async Validation
@@ -45,12 +46,12 @@ const Examples = () => {
             <p>Give error feedback to a user after server-side validation.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/multistep-form">
+          <Grid.Item href={paths.examples["multistep-form"]}>
             <h2>Muiti-Step Form</h2>
             <p>Collect user information through different pages and sections.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/nested-values">
+          <Grid.Item href={paths.examples["nested-values"]}>
             <h2>
               <span innerHTML={curly} />
               Nested Values
@@ -58,7 +59,7 @@ const Examples = () => {
             <p>Access object properties and array items in form fields.</p>
           </Grid.Item>
 
-          <Grid.Item href="/examples/file-upload">
+          <Grid.Item href={paths.examples["file-upload"]}>
             <h2>
               <span innerHTML={upload} />
               File Upload

@@ -18,7 +18,7 @@ const SetError = () => {
 
           <pre
             style={{ color: "var(--colors-accent-500)", "white-space": "break-spaces" }}
-          >{`(name: string, error: FieldError, options?: SetErrorOptions) => void`}</pre>
+          >{`(name: string, error: FieldError, options?: SetErrorOptions) => Promise<void>`}</pre>
 
           <p style={{ "margin-bottom": 0 }}>Props</p>
           <hr />
@@ -72,8 +72,8 @@ export const ExampleForm = () => {
     })
 
     if (response.status !== 200) {
-      setError("email", {
-        type: response.status.toString()
+      await setError("email", {
+        type: response.status.toString(),
         message: "This email is already in use"
       })
     }

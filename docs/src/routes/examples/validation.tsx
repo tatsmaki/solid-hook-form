@@ -6,6 +6,7 @@ import { Code } from "~/components/code/code";
 import { Container } from "~/components/container/container";
 import { ExamplesNavigation } from "~/components/navigation/examples_navigation";
 import { StackBlitzPreview } from "~/components/stackblitz-preview/stackblitz-preview";
+import { paths } from "~/router";
 
 const stackblitzUrl =
   "https://stackblitz.com/edit/solidjs-templates-lf7zsywk?file=src%2Fexample_form%2Fexample_form.tsx";
@@ -34,7 +35,7 @@ const Validation = () => {
 
           <p>
             You can find full list of validation rules in{" "}
-            <Link href="/docs/create-form/register#rules" color="accent">
+            <Link href={paths.docs["create-form"].register({}, "rules")} color="accent">
               createForm - register rules
             </Link>{" "}
             section.
@@ -42,7 +43,7 @@ const Validation = () => {
 
           <p>Register input and apply validation rules:</p>
 
-          <Code language="js">{`import { createForm } from "solid-hook-form"
+          <Code language="js">{`import { createForm, FormProvider } from "solid-hook-form"
 
 export const ExampleForm = () => {
   const form = createForm({

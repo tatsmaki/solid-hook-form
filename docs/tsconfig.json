@@ -6,14 +6,16 @@
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "allowJs": true,
     "strict": true,
     "noEmit": true,
-    "types": ["vinxi/types/client"],
+    "skipLibCheck": true,
     "isolatedModules": true,
+    "types": ["vite/client"],
     "paths": {
       "~/*": ["./src/*"]
     }
-  }
+  },
+  "include": ["src", "file-routes.d.ts", "../playground/src"]
 }
