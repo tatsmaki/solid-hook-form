@@ -13,6 +13,7 @@
     "@solidjs/meta": "^2.0.0",
     "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.6",
+    "nitro": "^3.0.26122300",
     "prism-esm": "^1.29.0-fix.6",
     "solid-hook-form": "^3.0.0",
     "solid-js": "^2.0.6",
@@ -20,7 +21,7 @@
     "zod": "^4.1.12"
   },
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",

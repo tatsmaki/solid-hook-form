@@ -1,6 +1,7 @@
 import { fileURLToPath } from "node:url";
 import solid from "@solidjs/vite-plugin";
 import { fileRoutes } from "filesystem-routing/vite";
+import { nitro } from "nitro/vite";
 import { defineConfig } from "vite";
 
 const isolationHeaders = {
@@ -15,7 +16,8 @@ export default defineConfig({
       ssr: true,
       extensions: [".jsx", ".tsx"]
     }),
-    fileRoutes({ types: true })
+    fileRoutes({ types: true }),
+    nitro({ serverEntry: false })
   ],
   resolve: {
     dedupe: ["solid-js", "@solidjs/web"],
