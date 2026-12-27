@@ -27,6 +27,7 @@ import type { Reset } from "./types/reset";
 import { get } from "./utils/get";
 import { getResolverFields } from "./utils/resolver";
 import { set } from "./utils/set";
+import { settle } from "./utils/settle";
 
 export const createForm: CreateForm = <F extends FormValues>(
   arg: CreateFormArg<F>
@@ -35,7 +36,10 @@ export const createForm: CreateForm = <F extends FormValues>(
 
   const { fields, getField, setField, focusField, removeField } = createFields();
   const { rules, addRule, getRule, removeRule } = createRules<F>();
-  const [values, setValues] = createSignal<F>(structuredClone(defaultValues));
+  const [values, setValues] = createSignal<F>(
+    // biome-ignore lint/complexity/noBannedTypes: match createSignal signature
+    structuredClone(defaultValues) as Exclude<F, Function>
+  );
   const { errors, appendError, clearError, resetErrors, clearErrors, getError } = createErrors<F>();
   const { touchedFields, addTouched, resetTouched } = createTouchedFields<F>();
   const { dirtyFields, isDirty, checkDirty, resetDirty } = createDirtyFields<F>(defaultValues);
@@ -49,26 +53,27 @@ export const createForm: CreateForm = <F extends FormValues>(
     return get(touchedFields, name);
   };
 
-  const setError: SetError<F> = (name, error, options) => {
+  const setError: SetError<F> = async (name, error, options) => {
     const field = getField(name);
 
     if (field) {
       error.ref = field;
     }
 
-    appendError(name, error);
+    await appendError(name, error);
 
     if (options?.shouldFocus) {
       focusField(name);
     }
   };
 
-  const renderError = (name: Path<F>, error?: FieldError) => {
+  const renderError = async (name: Path<F>, error?: FieldError) => {
     if (error) {
-      setError(name, error);
-    } else {
-      clearError(name);
+      await setError(name, error);
+      return;
     }
+
+    await clearError(name);
   };
 
   const runSchema = async (names: Path<F>[]) => {
@@ -76,6 +81,7 @@ export const createForm: CreateForm = <F extends FormValues>(
       return;
     }
 
+    await settle();
     const result = await resolver(values() || {}, null, {
       fields: getResolverFields(fields),
       shouldUseNativeValidation: false
@@ -84,7 +90,7 @@ export const createForm: CreateForm = <F extends FormValues>(
     for (const name of names) {
       const error = get(result.errors, name);
 
-      renderError(name, error);
+      await renderError(name, error);
     }
   };
 
@@ -95,10 +101,11 @@ export const createForm: CreateForm = <F extends FormValues>(
       return;
     }
 
+    await settle();
     const rule = getRule(name);
     const error = validate(values(), name, rule);
 
-    renderError(name, error);
+    await renderError(name, error);
   };
 
   const validateAllFields = async () => {
@@ -108,9 +115,7 @@ export const createForm: CreateForm = <F extends FormValues>(
       return;
     }
 
-    Object.keys(rules).forEach((key) => {
-      validateField(key as Path<F>);
-    });
+    await Promise.all(Object.keys(rules).map((key) => validateField(key as Path<F>)));
   };
 
   const focusFirstError = () => {
@@ -126,7 +131,7 @@ export const createForm: CreateForm = <F extends FormValues>(
     }
   };
 
-  const onFieldChange = (event: Event | unknown, name: Path<F>) => {
+  const onFieldChange = async (event: Event | unknown, name: Path<F>) => {
     const fieldValue = getFieldValue(event);
     const value = formatValue(fieldValue, getRule(name));
 
@@ -137,8 +142,9 @@ export const createForm: CreateForm = <F extends FormValues>(
 
       return newState;
     });
+    await settle();
 
-    checkDirty(name, value);
+    await checkDirty(name, value);
   };
 
   const register: Register<F> = (name, options = {}) => {
@@ -205,7 +211,7 @@ export const createForm: CreateForm = <F extends FormValues>(
     return values();
   };
 
-  const setValue: SetValue<F> = (name, value, options = {}) => {
+  const setValue: SetValue<F> = async (name, value, options = {}) => {
     setValues((prev) => {
       const newValues = { ...prev };
 
@@ -213,21 +219,22 @@ export const createForm: CreateForm = <F extends FormValues>(
 
       return newValues;
     });
+    await settle();
 
     const field = getField(name);
 
     setFieldValue(field, value);
 
     if (options.shouldValidate) {
-      validateField(name);
+      await validateField(name);
     }
 
     if (options.shouldDirty) {
-      checkDirty(name, value);
+      await checkDirty(name, value);
     }
 
     if (options.shouldTouch) {
-      addTouched(name);
+      await addTouched(name);
     }
   };
 
@@ -250,22 +257,26 @@ export const createForm: CreateForm = <F extends FormValues>(
     };
   };
 
-  const reset: Reset<F> = (values, options = {}) => {
+  const reset: Reset<F> = async (values, options = {}) => {
     resetSubmit(options.keepIsSubmitted, options.keepSubmitCount);
-    resetErrors(options.keepErrors);
-    resetTouched(options.keepTouched);
-    resetDirty(options.keepDirty);
+    await Promise.all([
+      resetErrors(options.keepErrors),
+      resetTouched(options.keepTouched),
+      resetDirty(options.keepDirty)
+    ]);
 
     if (options.keepValues) {
       return;
     }
 
-    const newValues = values ? (values as F) : structuredClone(defaultValues);
+    const newValues = values ? values : structuredClone(defaultValues);
 
-    setValues(() => newValues);
+    // biome-ignore lint/complexity/noBannedTypes: match createSignal signature
+    setValues(() => newValues as Exclude<F, Function>);
     Object.entries(fields).forEach(([name, field]) => {
       setFieldValue(field, get(newValues, name));
     });
+    await settle();
   };
 
   const trigger: Trigger<F> = async (name) => {
@@ -275,11 +286,11 @@ export const createForm: CreateForm = <F extends FormValues>(
     }
 
     if (typeof name === "string") {
-      validateField(name);
+      await validateField(name);
       return;
     }
 
-    name.forEach(validateField);
+    await Promise.all(name.map(validateField));
   };
 
   return {

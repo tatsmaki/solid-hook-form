@@ -1,4 +1,4 @@
-import type { Accessor, JSXElement } from "solid-js";
+import type { Accessor, Element } from "solid-js";
 import type { FieldError, FieldErrors } from "./errors";
 import type { FormValues } from "./form";
 import type { Path } from "./path";
@@ -35,5 +35,5 @@ export type ControllerProps<F extends FormValues> = {
   control?: Control<F>;
   name: Path<F>;
   rules?: Rules<F>;
-  render(arg: UseControllerReturn<F>): JSXElement;
+  render(arg: UseControllerReturn<F>): Element;
 };

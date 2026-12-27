@@ -10,7 +10,10 @@ export type ResetOptions = {
   keepSubmitCount?: boolean;
 };
 
-export type Reset<F extends FormValues> = (values?: Partial<F>, options?: ResetOptions) => void;
+export type Reset<F extends FormValues> = (
+  values?: Partial<F>,
+  options?: ResetOptions
+) => Promise<void>;
 
 export type ResetFieldOptions = {
   keepError?: boolean;

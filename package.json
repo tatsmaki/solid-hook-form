@@ -4,11 +4,12 @@
   "type": "module",
   "main": "./dist/main.js",
   "module": "./dist/main.js",
-  "types": "./dist/main.d.ts",
+  "types": "./dist/source/main.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/main.d.ts",
-      "solid": "./dist/main.jsx",
+      "types": "./dist/source/main.d.ts",
+      "solid": "./dist/source/main.js",
+      "import": "./dist/main.js",
       "default": "./dist/main.js"
     }
   },
@@ -17,19 +18,23 @@
     "README.md"
   ],
   "peerDependencies": {
-    "solid-js": "^1.9.5"
+    "@solidjs/web": "^2.0.0",
+    "solid-js": "^2.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.3.8",
     "@changesets/cli": "^2.31.1",
-    "esbuild-plugin-solid": "^0.6.0",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.6",
     "react-hook-form": "^7.55.0",
-    "tsup": "^8.5.0",
-    "typescript": "~5.7.2"
+    "solid-js": "^2.0.6",
+    "typescript": "~5.7.2",
+    "vite": "^8.4.6"
   },
   "scripts": {
-    "build": "tsc && tsup",
+    "build": "tsc && vite build && tsc -p tsconfig.build.json",
     "lint": "npx @biomejs/biome lint",
+    "test": "cd tests && npm run test",
     "changeset": "changeset && changeset version"
   },
   "author": "thorn_pear",

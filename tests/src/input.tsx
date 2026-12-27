@@ -1,4 +1,5 @@
-import { createUniqueId, type JSX, splitProps } from "solid-js";
+import type { JSX } from "@solidjs/web";
+import { createUniqueId, omit } from "solid-js";
 import type { FieldError } from "./import";
 
 type InputProps = JSX.InputHTMLAttributes<HTMLInputElement> & {
@@ -8,7 +9,7 @@ type InputProps = JSX.InputHTMLAttributes<HTMLInputElement> & {
 export const Input = (props: InputProps) => {
   const inputId = createUniqueId();
   const errorId = createUniqueId();
-  const [, rest] = splitProps(props, ["error"]);
+  const rest = omit(props, "error");
 
   return (
     <div style={{ display: "flex", "flex-direction": "column", position: "relative" }}>
@@ -16,7 +17,7 @@ export const Input = (props: InputProps) => {
       <input
         id={inputId}
         type="text"
-        aria-invalid={!!props.error}
+        aria-invalid={props.error ? "true" : "false"}
         aria-errormessage={errorId}
         style={{ "border-color": props.error ? "red" : undefined }}
         {...rest}

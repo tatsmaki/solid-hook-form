@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "jsx": "preserve",
-    "jsxImportSource": "solid-js",
+    "jsxImportSource": "@solidjs/web",
     "lib": ["esnext", "dom", "DOM.Iterable"],
     "module": "ESNext",
     "moduleResolution": "Bundler",

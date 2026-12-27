@@ -1,6 +1,6 @@
 /** biome-ignore-all lint/a11y/useAriaPropsSupportedByRole: pre aria-label */
 
-import type { JSXElement } from "solid-js";
+import type { Element } from "solid-js";
 import {
   type CreateFormReturn,
   createForm,
@@ -13,8 +13,8 @@ type FormProps<F extends FormValues> = {
   defaultValues: F;
   mode?: "onChange" | "onSubmit" | "onBlur" | "onTouched";
   shouldFocusError?: boolean;
-  render: (form: CreateFormReturn<F>) => JSXElement;
-  submitButton?: (form: CreateFormReturn<F>) => JSXElement;
+  render: (form: CreateFormReturn<F>) => Element;
+  submitButton?: (form: CreateFormReturn<F>) => Element;
   onSubmit: SubmitHandler<F>;
   onError?: SubmitErrorHandler<F>;
   onReset?(form: CreateFormReturn<F>): void;
