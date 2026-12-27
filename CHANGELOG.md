@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.0 (2026-01-27)
+
+### Major Changes
+
+- update solid-js to v2
+
 ## 2.5.3 (2026-01-24)
 
 ### Bug fixes
