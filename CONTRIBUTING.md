@@ -45,3 +45,11 @@ Pay attention that we use npm v10 along with Node.js v22.
 ## Coding style
 
 Please follow the coding style of the project. Solid Hook Form uses Biome. If possible, enable the respective plugin in your editor to get real-time feedback. The linting can be run manually with the following command: `npm run lint`
+
+## Release
+
+1. Run `npm run changeset` and describe the release. Changesets bumps `package.json` and prepends the notes to `CHANGELOG.md`.
+2. If `package-lock.json` is out of date, run `npm install`.
+3. Commit `package.json`, `package-lock.json`, and `CHANGELOG.md`.
+4. Merge or push the commit to `master`. CI creates the `vX.Y.Z` git tag when that version is not tagged yet.
+5. Publish manually: GitHub Actions -> Publish -> Run workflow -> branch `master`. The workflow checks out the matching tag and publishes it to npm.
