@@ -4,6 +4,7 @@ import type { Element } from "solid-js";
 import {
   type CreateFormReturn,
   createForm,
+  FormProvider,
   type FormValues,
   type SubmitErrorHandler,
   type SubmitHandler
@@ -31,38 +32,40 @@ export const Form = <F extends FormValues>(props: FormProps<F>) => {
   const { formState, values, handleSubmit } = form;
 
   return (
-    <div>
-      <form
-        style={{ display: "flex", "flex-direction": "column", gap: "32px" }}
-        onSubmit={handleSubmit(props.onSubmit, props.onError)}
-      >
-        {props.render(form)}
+    <FormProvider form={form}>
+      <div>
+        <form
+          style={{ display: "flex", "flex-direction": "column", gap: "32px" }}
+          onSubmit={handleSubmit(props.onSubmit, props.onError)}
+        >
+          {props.render(form)}
 
-        {props.submitButton?.(form) ?? <button type="submit">Submit</button>}
+          {props.submitButton?.(form) ?? <button type="submit">Submit</button>}
 
-        <button type="button" onClick={() => props.onReset?.(form)}>
-          Reset
-        </button>
-      </form>
+          <button type="button" onClick={() => props.onReset?.(form)}>
+            Reset
+          </button>
+        </form>
 
-      <br />
-      <br />
-      <p>
-        isValid <span aria-label="isValid">{formState.isValid() ? "true" : "false"}</span>
-      </p>
-      <p>values</p>
-      <pre aria-label="values">{JSON.stringify(values(), null, 2)}</pre>
-      <br />
+        <br />
+        <br />
+        <p>
+          isValid <span aria-label="isValid">{formState.isValid() ? "true" : "false"}</span>
+        </p>
+        <p>values</p>
+        <pre aria-label="values">{JSON.stringify(values(), null, 2)}</pre>
+        <br />
 
-      <p>
-        isDirty <span aria-label="isDirty">{formState.isDirty() ? "true" : "false"}</span>
-      </p>
-      <p>dirtyFields</p>
-      <pre aria-label="dirtyFields">{JSON.stringify(formState.dirtyFields, null, 2)}</pre>
-      <br />
+        <p>
+          isDirty <span aria-label="isDirty">{formState.isDirty() ? "true" : "false"}</span>
+        </p>
+        <p>dirtyFields</p>
+        <pre aria-label="dirtyFields">{JSON.stringify(formState.dirtyFields, null, 2)}</pre>
+        <br />
 
-      <p>touchedFields</p>
-      <pre aria-label="touchedFields">{JSON.stringify(formState.touchedFields, null, 2)}</pre>
-    </div>
+        <p>touchedFields</p>
+        <pre aria-label="touchedFields">{JSON.stringify(formState.touchedFields, null, 2)}</pre>
+      </div>
+    </FormProvider>
   );
 };
