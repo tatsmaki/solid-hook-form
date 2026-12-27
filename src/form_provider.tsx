@@ -7,5 +7,5 @@ type FormProviderProps<T extends FormValues> = ParentProps & {
 };
 
 export const FormProvider = <T extends FormValues>(props: FormProviderProps<T>) => {
-  return <FormContext.Provider value={props.form}>{props.children}</FormContext.Provider>;
+  return <FormContext value={props.form}>{props.children}</FormContext>;
 };

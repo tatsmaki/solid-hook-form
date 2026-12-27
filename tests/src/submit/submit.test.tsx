@@ -1,7 +1,8 @@
 /** biome-ignore-all lint/a11y/useAriaPropsSupportedByRole: aria-label */
-import { render } from "vitest-browser-solid";
+
 import { Form } from "../form";
 import { Input } from "../input";
+import { render } from "../render";
 
 const onSubmit = vi.fn(() => {});
 const onError = vi.fn(() => {});

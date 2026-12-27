@@ -1,57 +1,56 @@
-import { createStore, produce, reconcile } from "solid-js/store";
-import type { ClearErrors, FieldError, FieldErrors } from "../types/errors";
+import { createStore, reconcile } from "solid-js";
+import type { ClearErrors, FieldError, FieldErrorsStore } from "../types/errors";
 import type { FormValues } from "../types/form";
 import type { Path } from "../types/path";
+import { settle } from "../utils/settle";
 
 export const createErrors = <F extends FormValues>() => {
-  const [errors, setErrors] = createStore<FieldErrors<F>>({});
+  const [errors, setErrors] = createStore<FieldErrorsStore>({});
 
   const getError = (name: Path<F>) => {
     return errors[name];
   };
 
-  const appendError = (name: Path<F>, error: FieldError) => {
-    setErrors(
-      produce((prevState) => {
-        prevState[name] = error;
-      })
-    );
+  const appendError = async (name: Path<F>, error: FieldError) => {
+    setErrors((draft) => {
+      draft[name] = error;
+    });
+    await settle();
   };
 
-  const clearError = (name: Path<F>) => {
-    setErrors(
-      produce((prevState) => {
-        delete prevState[name];
-      })
-    );
+  const clearError = async (name: Path<F>) => {
+    setErrors((draft) => {
+      delete draft[name];
+    });
+    await settle();
   };
 
-  const resetErrors = (keepErrors?: boolean) => {
+  const resetErrors = async (keepErrors?: boolean) => {
     if (keepErrors) {
       return;
     }
 
     setErrors(reconcile({}));
+    await settle();
   };
 
-  const clearErrors: ClearErrors<F> = (name) => {
+  const clearErrors: ClearErrors<F> = async (name) => {
     if (!name) {
-      resetErrors();
+      await resetErrors();
       return;
     }
 
     if (typeof name === "string") {
-      clearError(name);
+      await clearError(name);
       return;
     }
 
-    setErrors(
-      produce((prevState) => {
-        name.forEach((name) => {
-          delete prevState[name];
-        });
-      })
-    );
+    setErrors((draft) => {
+      name.forEach((fieldName) => {
+        delete draft[fieldName];
+      });
+    });
+    await settle();
   };
 
   return {

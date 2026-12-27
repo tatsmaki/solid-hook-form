@@ -30,6 +30,8 @@ export type FieldError = {
 
 export type FieldErrors<F extends FormValues = FormValues> = Partial<Record<Path<F>, FieldError>>;
 
+export type FieldErrorsStore = Partial<Record<string, FieldError>>;
+
 export type SetErrorOptions = {
   shouldFocus?: boolean;
 };
@@ -38,6 +40,8 @@ export type SetError<F extends FormValues = FormValues> = (
   name: Path<F>,
   error: FieldError,
   options?: SetErrorOptions
-) => void;
+) => Promise<void>;
 
-export type ClearErrors<F extends FormValues = FormValues> = (name?: Path<F> | Path<F>[]) => void;
+export type ClearErrors<F extends FormValues = FormValues> = (
+  name?: Path<F> | Path<F>[]
+) => Promise<void>;

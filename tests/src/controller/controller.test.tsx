@@ -1,7 +1,7 @@
-import { render } from "vitest-browser-solid";
 import { Controller } from "../../../src/controller";
 import { Form } from "../form";
 import { Input } from "../input";
+import { render } from "../render";
 
 const onSubmit = vi.fn(() => {});
 

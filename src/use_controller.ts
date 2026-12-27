@@ -9,6 +9,11 @@ export const useController = <F extends FormValues>(
 ): UseControllerReturn<F> => {
   const form = useFormContext<F>();
   const control = form?.control || arg.control;
+
+  if (!control) {
+    throw new Error("useController requires a control object or FormProvider");
+  }
+
   const fieldProps = control.register(arg.name, arg.rules);
 
   const value = createMemo(() => {

@@ -27,7 +27,7 @@ export type SetValue<F extends FormValues> = (
   name: Path<F>,
   value: FieldPathValue<F, Path<F>>,
   options?: SetValueOptions
-) => void;
+) => Promise<void>;
 
 export type TriggerOptions = {
   shouldFocus?: boolean;

@@ -1,7 +1,7 @@
 import { createSignal, Show } from "solid-js";
-import { render } from "vitest-browser-solid";
 import { Form } from "../form";
 import { Input } from "../input";
+import { render } from "../render";
 
 const onSubmit = vi.fn(() => {});
 
@@ -58,8 +58,8 @@ describe("register", () => {
                 />
                 <button
                   type="button"
-                  onClick={() => {
-                    trigger();
+                  onClick={async () => {
+                    await trigger();
 
                     if (formState.isValid()) {
                       setFormStep(1);
