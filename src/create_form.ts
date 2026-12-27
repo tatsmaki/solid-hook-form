@@ -1,4 +1,4 @@
-import { createMemo, createSignal, onCleanup } from "solid-js";
+import { createMemo, createSignal, onSettled } from "solid-js";
 import { createDirtyFields } from "./logic/create_dirty_fields";
 import { createErrors } from "./logic/create_errors";
 import { createFields } from "./logic/create_fields";
@@ -150,10 +150,12 @@ export const createForm: CreateForm = <F extends FormValues>(
   const register: Register<F> = (name, options = {}) => {
     addRule(name, options);
 
-    onCleanup(() => {
-      removeRule(name);
-      removeField(name);
-      clearError(name);
+    onSettled(() => {
+      return () => {
+        removeRule(name);
+        removeField(name);
+        clearError(name);
+      };
     });
 
     return {
