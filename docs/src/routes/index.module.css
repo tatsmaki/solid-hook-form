@@ -26,9 +26,8 @@
   font-size: 32px;
 }
 
-
 @media (max-width: 480px) {
   .actions {
-    gap: 16px
+    gap: 16px;
   }
 }

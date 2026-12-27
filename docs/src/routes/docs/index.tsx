@@ -3,6 +3,7 @@ import { Grid } from "~/components/grid/grid";
 import code from "@phosphor-icons/core/regular/code.svg?raw";
 import { Title } from "@solidjs/meta";
 import { Footer } from "~/components/footer/footer";
+import { paths } from "~/router";
 
 const Docs = () => {
   return (
@@ -12,7 +13,7 @@ const Docs = () => {
         <h1>Documentation</h1>
 
         <Grid>
-          <Grid.Item href="/docs/create-form">
+          <Grid.Item href={paths.docs["create-form"]}>
             <h2>
               <span innerHTML={code} /> createForm
             </h2>
@@ -20,7 +21,7 @@ const Docs = () => {
             <p>A powerful function to validate form.</p>
           </Grid.Item>
 
-          <Grid.Item href="/docs/use-controller">
+          <Grid.Item href={paths.docs["use-controller"]}>
             <h2>
               <span innerHTML={code} />
               useController

@@ -1,3 +1,4 @@
+import type { JSX } from "@solidjs/web";
 import type { ParentProps } from "solid-js";
 import sx from "./grid.module.css";
 
@@ -6,7 +7,7 @@ export const Grid = (props: ParentProps) => {
 };
 
 type GridItemProps = ParentProps & {
-  href?: string;
+  href?: JSX.AnchorHTMLAttributes<HTMLAnchorElement>["href"];
 };
 
 const GridItem = (props: GridItemProps) => {

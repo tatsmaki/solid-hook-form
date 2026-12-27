@@ -18,3 +18,8 @@
   display: flex;
   gap: 32px;
 }
+
+.links a[aria-current="page"],
+.links a[data-active] {
+  color: var(--colors-accent-500);
+}

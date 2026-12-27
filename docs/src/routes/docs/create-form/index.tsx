@@ -4,6 +4,7 @@ import { Code } from "~/components/code/code";
 import { Container } from "~/components/container/container";
 import { DocsNavigation } from "~/components/navigation/docs_navigation";
 import { Table } from "~/components/table/table";
+import { paths } from "~/router";
 
 const UseForm = () => {
   return (
@@ -206,45 +207,45 @@ const ExampleForm = () => {
 
           <ul>
             <li>
-              <Link href="/docs/create-form/register" color="accent">
+              <Link href={paths.docs["create-form"].register} color="accent">
                 register
               </Link>
             </li>
             <li>
-              <Link href="/docs/create-form/form-state" color="accent">
+              <Link href={paths.docs["create-form"]["form-state"]} color="accent">
                 formState
               </Link>
             </li>
             <li>values</li>
             <li>errors</li>
             <li>
-              <Link href="/docs/create-form/submit" color="accent">
+              <Link href={paths.docs["create-form"].submit} color="accent">
                 handleSubmit
               </Link>
             </li>
             <li>
-              <Link href="/docs/create-form/reset" color="accent">
+              <Link href={paths.docs["create-form"].reset} color="accent">
                 reset
               </Link>
             </li>
             <li>
-              <Link href="/docs/create-form/set-error" color="accent">
+              <Link href={paths.docs["create-form"]["set-error"]} color="accent">
                 setError
               </Link>
             </li>
             <li>
-              <Link href="/docs/create-form/clear-errors" color="accent">
+              <Link href={paths.docs["create-form"]["clear-errors"]} color="accent">
                 clearErrors
               </Link>
             </li>
             <li>
-              <Link href="/docs/create-form/set-value" color="accent">
+              <Link href={paths.docs["create-form"]["set-value"]} color="accent">
                 setValue
               </Link>
             </li>
             <li>getValues</li>
             <li>
-              <Link href="/docs/create-form/trigger" color="accent">
+              <Link href={paths.docs["create-form"].trigger} color="accent">
                 trigger
               </Link>
             </li>

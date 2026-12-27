@@ -21,7 +21,7 @@ const SetValue = () => {
 
           <pre
             style={{ color: "var(--colors-accent-500)", "white-space": "break-spaces" }}
-          >{`(name: string, value: any, options?: SetValueOptions) => void`}</pre>
+          >{`(name: string, value: any, options?: SetValueOptions) => Promise<void>`}</pre>
 
           <p style={{ "margin-bottom": 0 }}>Props</p>
           <hr />

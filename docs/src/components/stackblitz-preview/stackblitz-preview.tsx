@@ -1,8 +1,6 @@
 import type { StackBlitzPreviewProps } from "./stackblitz-preview.types";
 
 export const StackBlitzPreview = (props: StackBlitzPreviewProps) => {
-  const { src, title, height = "450px", hideExplorer = true, ...iframeProps } = props;
-
   return (
     <div
       style={{
@@ -12,15 +10,15 @@ export const StackBlitzPreview = (props: StackBlitzPreviewProps) => {
       }}
     >
       <iframe
-        src={`${src}&embed=1&view=preview&hideExplorer=${Number(hideExplorer)}&hideNavigation=1`}
-        title={`StackBlitz - ${title}`}
+        src={`${props.src}&embed=1&view=preview&hideExplorer=1&hideNavigation=1&corp=1`}
+        title={`StackBlitz - ${props.title}`}
+        allow="cross-origin-isolated"
         style={{
           width: "100%",
-          height,
+          height: props.height ?? "450px",
           border: "none"
         }}
         loading="lazy"
-        {...iframeProps}
       />
     </div>
   );

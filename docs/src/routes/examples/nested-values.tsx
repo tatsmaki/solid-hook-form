@@ -30,7 +30,7 @@ const NestedValues = () => {
 
           <StackBlitzPreview src={stackblitzUrl} title="Nested Values" height="510px" />
 
-          <Code language="ts">{`import { createForm } from "solid-hook-form";
+          <Code language="ts">{`import { createForm, FormProvider } from "solid-hook-form";
 
 type ExampleFormValues = {
   user: {

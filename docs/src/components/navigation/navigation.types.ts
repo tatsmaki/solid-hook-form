@@ -1,5 +1,5 @@
-import type { JSX } from "solid-js";
+import type { Element } from "solid-js";
 
 export type NavigationProps = {
-  children: JSX.Element[];
+  children: Element[];
 };

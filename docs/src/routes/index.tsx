@@ -1,13 +1,10 @@
-import { clientOnly } from "@solidjs/start";
+import { buttonSx, cls, Link } from "solid-uix";
 import { Container } from "~/components/container/container";
 import { Features } from "~/components/features/features";
-import sx from "./index.module.css";
-import { Link, cls, buttonSx } from "solid-uix";
 import { Footer } from "~/components/footer/footer";
-
-const ClientForm = clientOnly(async () => ({
-  default: (await import("../../../playground/src/form")).Form,
-}));
+import { paths } from "~/router";
+import { Form } from "../../../playground/src/form";
+import sx from "./index.module.css";
 
 const Home = () => {
   return (
@@ -22,7 +19,7 @@ const Home = () => {
 
           <div class={sx.actions}>
             <Link
-              href="/get-started"
+              href={paths["get-started"]}
               reset
               class={cls(buttonSx.button, buttonSx.link, buttonSx.solid)}
             >
@@ -36,11 +33,6 @@ const Home = () => {
             >
               Playground
             </Link>
-
-            {/* <Link href="https://github.com/tatsmaki/solid-hook-form" target="_blank" variant="button">
-            <span style={{ width: "28px", height: "28px" }} innerHTML={github} />
-            GitHub
-          </Link> */}
           </div>
 
           <Features />
@@ -52,7 +44,7 @@ const Home = () => {
           </h2>
 
           <div style={{ "min-height": "676px" }}>
-            <ClientForm />
+            <Form />
           </div>
         </div>
 

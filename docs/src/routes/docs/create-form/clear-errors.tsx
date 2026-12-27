@@ -18,7 +18,7 @@ const ClearErrors = () => {
 
           <pre
             style={{ color: "var(--colors-accent-500)", "white-space": "break-spaces" }}
-          >{`(name?: string | string[]) => void`}</pre>
+          >{`(name?: string | string[]) => Promise<void>`}</pre>
 
           <p style={{ "margin-bottom": 0 }}>Props</p>
           <hr />
@@ -35,7 +35,13 @@ const ClearErrors = () => {
           <Code language="js">{`import { createForm } from "solid-hook-form"
 
 export const ExampleForm = () => {
-  const form = useForm()
+  const form = createForm({
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      username: ""
+    }
+  })
   const {
     register,
     formState: { errors },
@@ -43,8 +49,8 @@ export const ExampleForm = () => {
     clearErrors
   } = form
 
-  const onSubmit = (data) => {
-    console.log(data)
+  const onSubmit = (values) => {
+    console.log(values)
   }
 
   return (

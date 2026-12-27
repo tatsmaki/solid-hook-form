@@ -1,6 +1,6 @@
 import { Title } from "@solidjs/meta";
 import { Link } from "solid-uix";
-import { For, createMemo, type JSX } from "solid-js";
+import { For, createMemo, type Element } from "solid-js";
 import { Container } from "~/components/container/container";
 import changelog from "../../../CHANGELOG.md?raw";
 import { Footer } from "~/components/footer/footer";
@@ -8,8 +8,8 @@ import { Footer } from "~/components/footer/footer";
 const Changelog = () => {
   const parsedContent = createMemo(() => {
     const lines = changelog.split("\n");
-    const elements: JSX.Element[] = [];
-    let currentListItems: JSX.Element[] = [];
+    const elements: Element[] = [];
+    let currentListItems: Element[] = [];
 
     const flushList = () => {
       if (currentListItems.length > 0) {
@@ -70,8 +70,8 @@ const Changelog = () => {
   );
 };
 
-const parseLineWithLinks = (text: string): JSX.Element[] => {
-  const parts: JSX.Element[] = [];
+const parseLineWithLinks = (text: string): Element[] => {
+  const parts: Element[] = [];
   const linkRegex = /\[([^\]]+)\]\(([^)]+)\)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null = linkRegex.exec(text);

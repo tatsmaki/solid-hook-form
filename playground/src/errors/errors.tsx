@@ -3,16 +3,7 @@ import type { FormValues } from "../schema";
 import sx from "./errors.module.css";
 
 export const Errors = () => {
-  const { errors } = useFormContext<FormValues>();
-  // const [_errors, _setErrors] = createSignal<FieldErrors>({});
-
-  // createEffect(() => {
-  //   const signal = errors();
-
-  //   document.startViewTransition(() => {
-  //     _setErrors(signal);
-  //   });
-  // });
+  const form = useFormContext<FormValues>();
 
   const removeRef = (errors: FieldErrors) =>
     Object.fromEntries(
@@ -25,7 +16,7 @@ export const Errors = () => {
   return (
     <div class={sx.errors}>
       <h2>Errors</h2>
-      <pre>{JSON.stringify(removeRef(errors), null, 2)}</pre>
+      <pre>{JSON.stringify(removeRef(form.errors), null, 2)}</pre>
     </div>
   );
 };

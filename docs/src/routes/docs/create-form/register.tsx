@@ -31,7 +31,7 @@ const Register = () => {
             {[
               ["Name", "Type", "Description"],
               ["name", "string", "Input's name."],
-              ["options", "Rules", "Input's behavior."],
+              ["options", "Rules", "Input's behavior."]
             ]}
           </Table>
 
@@ -58,7 +58,7 @@ return (
               ["ref", "Function", "Element ref used to connect form to the input."],
               ["onInput", "Function", "onInput prop to subscribe the input change"],
               ["onChange", "Function", "onChange prop to subscribe the input change"],
-              ["onBlur", "Function", "onBlur prop to subscribe the input blur"],
+              ["onBlur", "Function", "onBlur prop to subscribe the input blur"]
             ]}
           </Table>
 
@@ -96,17 +96,17 @@ return (
                 [
                   "required",
                   "boolean",
-                  "Indicates that the input must have a value before the form can be submitted.",
+                  "Indicates that the input must have a value before the form can be submitted."
                 ],
                 [
                   "maxLength",
                   "number",
-                  "The maximum length of the value to accept for this input.",
+                  "The maximum length of the value to accept for this input."
                 ],
                 [
                   "minLength",
                   "number",
-                  "The minimum length of the value to accept for this input.",
+                  "The minimum length of the value to accept for this input."
                 ],
                 ["max", "number", "The maximum value to accept for this input."],
                 ["min", "number", "The minimum value to accept for this input."],
@@ -114,13 +114,13 @@ return (
                 [
                   "validate",
                   "Function",
-                  "Validate function will be executed on its own without depending on other validation rules included in the required attribute.",
+                  "Validate function will be executed on its own without depending on other validation rules included in the required attribute."
                 ],
                 [
                   "valueAsNumber",
                   "boolean",
-                  "Returns Number normally. If something goes wrong NaN will be returned.",
-                ],
+                  "Returns Number normally. If something goes wrong NaN will be returned."
+                ]
               ]}
             </Table>
 

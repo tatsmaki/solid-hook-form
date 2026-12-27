@@ -25,7 +25,11 @@ const Provider = () => {
           <Table>
             {[
               ["Name", "Type", "Description"],
-              ["form", "UseFormReturn", "FormProvider requires the complete form object returned by createForm."],
+              [
+                "form",
+                "CreateFormReturn",
+                "FormProvider requires the complete form object returned by createForm."
+              ]
             ]}
           </Table>
 

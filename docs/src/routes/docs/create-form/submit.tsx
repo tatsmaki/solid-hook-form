@@ -27,7 +27,7 @@ const Submit = () => {
             {[
               ["Name", "Type", "Description"],
               ["onSubmit", "(values: Object) => void", "A successful callback."],
-              ["onError", "(errors: Object) => void", "An error callback."],
+              ["onError", "(errors: Object) => void", "An error callback."]
             ]}
           </Table>
 

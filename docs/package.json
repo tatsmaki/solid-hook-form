@@ -3,25 +3,30 @@
   "type": "module",
   "scripts": {
     "preinstall": "cd ../playground && npm ci",
-    "dev": "vinxi dev -- --open",
-    "build": "vinxi build",
-    "start": "vinxi start",
-    "version": "vinxi version"
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview"
   },
   "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
     "@phosphor-icons/core": "^2.1.1",
-    "@solidjs/meta": "^0.29.4",
-    "@solidjs/router": "^0.15.0",
-    "@solidjs/start": "^1.1.0",
+    "@solidjs/meta": "^2.0.0",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.6",
     "prism-esm": "^1.29.0-fix.6",
-    "solid-js": "^1.9.5",
-    "solid-uix": "^0.5.2",
-    "vinxi": "^0.5.7"
+    "solid-hook-form": "^3.0.0",
+    "solid-js": "^2.0.6",
+    "solid-uix": "^0.7.1",
+    "zod": "^4.1.12"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
-    "@types/prismjs": "^1.26.5"
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/prismjs": "^1.26.5",
+    "filesystem-routing": "^0.5.0",
+    "typescript": "~5.7.2",
+    "vite": "^8.4.6"
   }
 }
